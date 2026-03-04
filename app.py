@@ -26,7 +26,6 @@ def authenticate(username, password):
     hashed = hash_password(password)
     match = users[(users["Username"] == username) & (users["Password"] == hashed)]
     return not match.empty
-from phonics_module import run_phonics
 from finance_module import run_finance
 from qa_module import run_qa
 from task_module import run_tasks
@@ -235,4 +234,5 @@ if not df.empty:
         if savings < 0:
             st.error("⚠ You are overspending this month!")
         else:
+
             st.success("Good financial control 👍")
