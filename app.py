@@ -26,9 +26,6 @@ def authenticate(username, password):
     hashed = hash_password(password)
     match = users[(users["Username"] == username) & (users["Password"] == hashed)]
     return not match.empty
-from finance_module import run_finance
-from qa_module import run_qa
-from task_module import run_tasks
 
 st.set_page_config(page_title="Family AI Companion", layout="centered")
 if "logged_in" not in st.session_state:
@@ -236,3 +233,4 @@ if not df.empty:
         else:
 
             st.success("Good financial control 👍")
+
